@@ -8,20 +8,25 @@
   <style>
     * { box-sizing: border-box; }
 
+    html,
+    body,
+    main {
+      width: 100%;
+      height: 100%;
+    }
+
     body {
       margin: 0;
       background: #ffffff;
       color: #2f3437;
       font-family: Inter, Arial, sans-serif;
+      overflow: hidden;
     }
 
     #chart {
       width: 100%;
-      height: 500px;
-    }
-
-    @media (max-width: 650px) {
-      #chart { height: 540px; }
+      height: 100vh;
+      min-height: 320px;
     }
   </style>
 </head>
@@ -104,14 +109,8 @@
     ];
 
     const layout = {
-      title: {
-        text: 'Relationship between air temperature, precipitation and flow velocity',
-        x: 0.5,
-        xanchor: 'center',
-        y: 0.97,
-        font: { size: 22, color: '#2f3437' }
-      },
-      margin: { l: 72, r: 112, t: 116, b: 68 },
+      autosize: true,
+      margin: { l: 72, r: 58, t: 82, b: 68 },
       paper_bgcolor: '#ffffff',
       plot_bgcolor: '#ffffff',
       hovermode: 'x unified',
@@ -125,13 +124,13 @@
       legend: {
         orientation: 'h',
         x: 0.05,
-        y: 0.89,
+        y: 0.97,
         xanchor: 'left',
         yanchor: 'top',
         font: { size: 13, color: '#3f464a' }
       },
       xaxis: {
-        domain: [0, 0.91],
+        domain: [0, 1],
         range: ['2026-06-15 12:00', '2026-06-29 12:00'],
         tickformat: '%d %b',
         unifiedhovertitle: { text: '<b>%{x|%d %b %Y}</b>' },
@@ -141,7 +140,7 @@
         rangeslider: { visible: false }
       },
       yaxis: {
-        domain: [0, 0.78],
+        domain: [0, 0.84],
         title: 'Water velocity (m/s)',
         range: [0, 0.42],
         fixedrange: false,
@@ -149,7 +148,7 @@
         zerolinecolor: '#b9cbd0'
       },
       yaxis2: {
-        domain: [0, 0.78],
+        domain: [0, 0.84],
         title: 'Mean air temperature (°C)',
         overlaying: 'y',
         side: 'right',
@@ -158,11 +157,9 @@
         zeroline: false
       },
       yaxis3: {
-        domain: [0, 0.78],
+        domain: [0, 0.84],
         overlaying: 'y',
-        anchor: 'free',
         side: 'right',
-        position: 0.94,
         range: [0, 3.0],
         showgrid: false,
         zeroline: false,
@@ -174,7 +171,7 @@
         type: 'buttons',
         direction: 'right',
         x: 0.99,
-        y: 1.13,
+        y: 1.10,
         xanchor: 'right',
         yanchor: 'top',
         showactive: true,
