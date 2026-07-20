@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow velocity of the Münstersche Aa</title>
+  <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" charset="utf-8"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #2f3437;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    #chart {
+      width: 100%;
+      height: 500px;
+    }
+
+    @media (max-width: 650px) {
+      #chart { height: 540px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="chart" role="img" aria-label="Interactive chart of water velocity, air temperature, and precipitation"></div>
+  </main>
+
+  <script>
+    const weatherDates = [
+      '2026-06-16', '2026-06-17', '2026-06-18', '2026-06-19',
+      '2026-06-20', '2026-06-21', '2026-06-22', '2026-06-23',
+      '2026-06-24', '2026-06-25', '2026-06-26', '2026-06-27',
+      '2026-06-28', '2026-06-29'
+    ];
+
+    const precipitation = [0.0, 0.0, 0.0, 0.5, 2.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0];
+    const temperature = [17.0, 19.6, 24.2, 27.2, 25.6, 23.7, 22.5, 22.6, 26.5, 26.8, 29.0, 30.9, 27.0, 23.3];
+
+    const series = {
+      A: {
+        dates: ['2026-06-19', '2026-06-22', '2026-06-25', '2026-06-29'],
+        surface: [0.103, 0.382, 0.144, 0.133],
+        mean: [0.082, 0.306, 0.115, 0.106]
+      },
+      B: {
+        dates: ['2026-06-22', '2026-06-25', '2026-06-29'],
+        surface: [0.163, 0.095, 0.106],
+        mean: [0.130, 0.076, 0.084]
+      }
+    };
+
+    const speedTrace = (point, type, values, color, symbol) => {
+      const label = type === 'Vsurf'
+        ? 'Mean surface velocity'
+        : 'Estimated mean velocity (×0.8)';
+
+      return {
+      x: series[point].dates,
+      y: values,
+      name: label,
+      type: 'scatter',
+      mode: 'markers',
+      xaxis: 'x',
+      yaxis: 'y',
+      marker: { color, size: 9, symbol, line: { color: '#ffffff', width: 1.5 } },
+      hovertemplate: `${label}: %{y:.3f} m/s<extra></extra>`
+      };
+    };
+
+    const traces = [
+      speedTrace('A', 'Vsurf', series.A.surface, '#007f8b', 'circle'),
+      speedTrace('A', 'Vmean', series.A.mean, '#42aab2', 'circle-open'),
+      { ...speedTrace('B', 'Vsurf', series.B.surface, '#d35f2d', 'diamond'), visible: false },
+      { ...speedTrace('B', 'Vmean', series.B.mean, '#ed9a73', 'diamond-open'), visible: false },
+      {
+        x: weatherDates,
+        y: precipitation,
+        type: 'bar',
+        xaxis: 'x',
+        yaxis: 'y3',
+        name: 'Precipitation',
+        opacity: 0.32,
+        marker: { color: '#72b7d2', line: { color: '#4b9ab8', width: 1 } },
+        hovertemplate: 'Precipitation: %{y:.1f} mm<extra></extra>'
+      },
+      {
+        x: weatherDates,
+        y: temperature,
+        name: 'Mean air temperature',
+        type: 'scatter',
+        mode: 'lines+markers',
+        xaxis: 'x',
+        yaxis: 'y2',
+        opacity: 0.62,
+        line: { color: '#e3a018', width: 2.5 },
+        marker: { color: '#e3a018', size: 6 },
+        hovertemplate: 'Mean air temperature: %{y:.1f} °C<extra></extra>'
+      }
+    ];
+
+    const layout = {
+      title: {
+        text: 'Relationship between air temperature, precipitation and flow velocity',
+        x: 0.5,
+        xanchor: 'center',
+        y: 0.97,
+        font: { size: 22, color: '#2f3437' }
+      },
+      margin: { l: 72, r: 112, t: 116, b: 68 },
+      paper_bgcolor: '#ffffff',
+      plot_bgcolor: '#ffffff',
+      hovermode: 'x unified',
+      hoverlabel: {
+        bgcolor: '#ffffff',
+        bordercolor: '#c9d3d8',
+        font: { family: 'Inter, Arial, sans-serif', size: 14, color: '#2f3437' },
+        align: 'left'
+      },
+      barmode: 'overlay',
+      legend: {
+        orientation: 'h',
+        x: 0.05,
+        y: 0.89,
+        xanchor: 'left',
+        yanchor: 'top',
+        font: { size: 13, color: '#3f464a' }
+      },
+      xaxis: {
+        domain: [0, 0.91],
+        range: ['2026-06-15 12:00', '2026-06-29 12:00'],
+        tickformat: '%d %b',
+        unifiedhovertitle: { text: '<b>%{x|%d %b %Y}</b>' },
+        title: 'Date (2026)',
+        showgrid: true,
+        gridcolor: '#e8eff1',
+        rangeslider: { visible: false }
+      },
+      yaxis: {
+        domain: [0, 0.78],
+        title: 'Water velocity (m/s)',
+        range: [0, 0.42],
+        fixedrange: false,
+        gridcolor: '#e1eaed',
+        zerolinecolor: '#b9cbd0'
+      },
+      yaxis2: {
+        domain: [0, 0.78],
+        title: 'Mean air temperature (°C)',
+        overlaying: 'y',
+        side: 'right',
+        range: [0, 35],
+        showgrid: false,
+        zeroline: false
+      },
+      yaxis3: {
+        domain: [0, 0.78],
+        overlaying: 'y',
+        anchor: 'free',
+        side: 'right',
+        position: 0.94,
+        range: [0, 3.0],
+        showgrid: false,
+        zeroline: false,
+        showticklabels: false,
+        ticks: '',
+        showline: false
+      },
+      updatemenus: [{
+        type: 'buttons',
+        direction: 'right',
+        x: 0.99,
+        y: 1.13,
+        xanchor: 'right',
+        yanchor: 'top',
+        showactive: true,
+        buttons: [
+          { label: 'Site A', method: 'update', args: [{ visible: [true, true, false, false, true, true] }] },
+          { label: 'Site B', method: 'update', args: [{ visible: [false, false, true, true, true, true] }] }
+        ]
+      }]
+    };
+
+    const config = {
+      responsive: true,
+      displaylogo: false,
+      modeBarButtonsToRemove: ['lasso2d', 'select2d']
+    };
+
+    Plotly.newPlot('chart', traces, layout, config);
+  </script>
+</body>
+</html>
