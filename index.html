@@ -78,8 +78,8 @@
     };
 
     const traces = [
-      speedTrace('A', 'Vsurf', series.A.surface, '#007f8b', 'circle'),
-      speedTrace('A', 'Vmean', series.A.mean, '#42aab2', 'circle-open'),
+      speedTrace('A', 'Vsurf', series.A.surface, '#7137a8', 'circle'),
+      speedTrace('A', 'Vmean', series.A.mean, '#a879cf', 'circle-open'),
       { ...speedTrace('B', 'Vsurf', series.B.surface, '#d35f2d', 'diamond'), visible: false },
       { ...speedTrace('B', 'Vmean', series.B.mean, '#ed9a73', 'diamond-open'), visible: false },
       {
@@ -109,8 +109,15 @@
     ];
 
     const layout = {
+      title: {
+        text: 'Correlation of Air Temperature, Precipitation, and Flow Velocity',
+        x: 0.5,
+        xanchor: 'center',
+        y: 0.965,
+        font: { size: 22, color: '#2f3437' }
+      },
       autosize: true,
-      margin: { l: 72, r: 58, t: 82, b: 68 },
+      margin: { l: 72, r: 58, t: 90, b: 62 },
       paper_bgcolor: '#ffffff',
       plot_bgcolor: '#ffffff',
       hovermode: 'x unified',
@@ -123,9 +130,9 @@
       barmode: 'overlay',
       legend: {
         orientation: 'h',
-        x: 0.05,
-        y: 0.97,
-        xanchor: 'left',
+        x: 0.5,
+        y: 0.91,
+        xanchor: 'center',
         yanchor: 'top',
         font: { size: 13, color: '#3f464a' }
       },
@@ -140,7 +147,7 @@
         rangeslider: { visible: false }
       },
       yaxis: {
-        domain: [0, 0.84],
+        domain: [0, 0.86],
         title: 'Water velocity (m/s)',
         range: [0, 0.42],
         fixedrange: false,
@@ -148,7 +155,7 @@
         zerolinecolor: '#b9cbd0'
       },
       yaxis2: {
-        domain: [0, 0.84],
+        domain: [0, 0.86],
         title: 'Mean air temperature (°C)',
         overlaying: 'y',
         side: 'right',
@@ -157,7 +164,7 @@
         zeroline: false
       },
       yaxis3: {
-        domain: [0, 0.84],
+        domain: [0, 0.86],
         overlaying: 'y',
         side: 'right',
         range: [0, 3.0],
